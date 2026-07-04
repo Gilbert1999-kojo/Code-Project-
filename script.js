@@ -4,61 +4,39 @@
  */
 
 // ============================================================================
-// DARK MODE TOGGLE
+// DARK MODE
 // ============================================================================
 
-const darkModeBtn = document.getElementById('dark-mode-toggle');
-const htmlElement = document.documentElement;
-const body = document.body;
-
-// Check for saved dark mode preference
-const savedDarkMode = localStorage.getItem('darkMode');
-if (savedDarkMode === 'enabled') {
-  body.classList.add('dark-mode');
-  updateDarkModeButton();
-}
-
-// Check system preference if no saved preference
-if (!savedDarkMode && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-  body.classList.add('dark-mode');
-  updateDarkModeButton();
-}
-
-// Listen for system theme changes
-if (window.matchMedia) {
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem('darkMode')) {
-      if (e.matches) {
-        body.classList.add('dark-mode');
-      } else {
-        body.classList.remove('dark-mode');
-      }
-      updateDarkModeButton();
-    }
-  });
-}
-
-// Dark mode toggle handler
-if (darkModeBtn) {
-  darkModeBtn.addEventListener('click', toggleDarkMode);
-}
-
-function toggleDarkMode() {
-  body.classList.toggle('dark-mode');
-  
-  const isDarkMode = body.classList.contains('dark-mode');
-  localStorage.setItem('darkMode', isDarkMode ? 'enabled' : 'disabled');
-  
-  updateDarkModeButton();
-}
-
-function updateDarkModeButton() {
-  const isDarkMode = body.classList.contains('dark-mode');
-  if (darkModeBtn) {
-    darkModeBtn.textContent = isDarkMode ? '☀️' : '🌙';
-    darkModeBtn.title = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
+// Step 1: one-time migration — wipe any stale preference from old sessions
+// so the site can never get permanently stuck in dark mode.
+try {
+  if (localStorage.getItem('dmv') !== '3') {
+    localStorage.removeItem('darkMode');
+    localStorage.setItem('dmv', '3');
   }
+} catch(e) {}
+
+// Step 2: apply saved preference (default = light)
+var _darkOn = false;
+try { _darkOn = localStorage.getItem('darkMode') === '1'; } catch(e) {}
+if (_darkOn) document.body.classList.add('dark-mode');
+
+// Step 3: global toggle function (called by onclick in HTML AND addEventListener)
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+  _darkOn = document.body.classList.contains('dark-mode');
+  try { localStorage.setItem('darkMode', _darkOn ? '1' : '0'); } catch(e) {}
+  var btn = document.getElementById('dark-mode-toggle');
+  if (btn) btn.textContent = _darkOn ? '\u2600\ufe0f' : '\uD83C\uDF19';
 }
+
+// Step 4: wire up button listener + sync icon on load
+document.addEventListener('DOMContentLoaded', function() {
+  var btn = document.getElementById('dark-mode-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', toggleDarkMode);
+  btn.textContent = document.body.classList.contains('dark-mode') ? '\u2600\ufe0f' : '\uD83C\uDF19';
+});
 
 // ============================================================================
 // INPUT SANITIZATION HELPERS
