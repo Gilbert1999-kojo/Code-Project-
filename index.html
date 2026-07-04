@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lumiera Studios</title>
-  <meta name="description" content="Lumiera Studios offers wedding, naming ceremony, birthday, and photoshoot bookings with private gallery downloads.">
+  <title>Sources Studios</title>
+  <meta name="description" content="Sources Studios offers wedding, naming ceremony, birthday, and photoshoot bookings with private gallery downloads.">
+  <!-- Security headers -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://js.stripe.com https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://api.stripe.com https://sources-studios.vercel.app https://sources-studios-*.vercel.app; frame-src https://js.stripe.com;">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,7 +35,7 @@
     <section class="container hero" id="hero">
       <div class="hero-copy">
         <p class="pill">Elegant photography for life's most meaningful moments</p>
-        <h1>Sources Studios</h1>
+        <h1>Sources <span>Studios</span></h1>
         <p>We create timeless wedding, naming ceremony, birthday, and photoshoot imagery with a warm editorial feel. From the first consultation to the final downloadable gallery, every step is designed to feel effortless.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#booking">Book your session</a>
@@ -100,8 +106,8 @@
         <div class="booking-card">
           <form id="booking-form">
             <div class="form-row">
-              <label>Full name<input name="name" placeholder="Your name" required></label>
-              <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+              <label>Full name<input name="name" placeholder="Your name" required maxlength="100" autocomplete="name"></label>
+              <label>Email<input type="email" name="email" placeholder="you@example.com" required maxlength="150" autocomplete="email"></label>
             </div>
             <div class="form-row">
               <label>Event type<select name="event" required>
@@ -114,9 +120,9 @@
               </select></label>
               <label>Preferred date<input type="date" name="date"></label>
             </div>
-            <label>Location<input name="location" placeholder="City or venue"></label>
-            <label>How many guests or participants?<input name="guests" placeholder="e.g. 150 guests"></label>
-            <label>Project details<textarea name="details" placeholder="Tell us about your vision, timeline, and anything special you want us to capture."></textarea></label>
+              <label>Location<input name="location" placeholder="City or venue" maxlength="200"></label>
+            <label>How many guests or participants?<input name="guests" placeholder="e.g. 150 guests" maxlength="50"></label>
+            <label>Project details<textarea name="details" placeholder="Tell us about your vision, timeline, and anything special you want us to capture." maxlength="2000"></textarea></label>
             <button class="btn btn-primary" type="submit">Request booking</button>
             <p class="status" id="booking-status"></p>
           </form>

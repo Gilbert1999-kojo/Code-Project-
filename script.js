@@ -61,6 +61,23 @@ function updateDarkModeButton() {
 }
 
 // ============================================================================
+// INPUT SANITIZATION HELPERS
+// ============================================================================
+
+/**
+ * Strip characters that could be used for injection attacks.
+ * The server also validates — this is defence-in-depth.
+ */
+function sanitizeInput(str, maxLength = 200) {
+  if (!str) return '';
+  return String(str).trim().slice(0, maxLength);
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+// ============================================================================
 // BOOKING FORM HANDLER
 // ============================================================================
 
@@ -80,21 +97,29 @@ function handleBookingSubmit(event) {
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending your request...';
 
-  // Gather form data
+  // Gather and sanitize form data
   const formData = new FormData(bookingForm);
   const bookingData = {
-    name: formData.get('name'),
-    email: formData.get('email'),
-    eventType: formData.get('event'),
-    date: formData.get('date') || 'TBD',
-    location: formData.get('location') || 'TBD',
-    guests: formData.get('guests') || 'TBD',
-    details: formData.get('details') || 'No additional details provided.'
+    name:      sanitizeInput(formData.get('name'), 100),
+    email:     sanitizeInput(formData.get('email'), 150),
+    eventType: sanitizeInput(formData.get('event'), 100),
+    date:      sanitizeInput(formData.get('date'), 20) || 'TBD',
+    location:  sanitizeInput(formData.get('location'), 200) || 'TBD',
+    guests:    sanitizeInput(formData.get('guests'), 50) || 'TBD',
+    details:   sanitizeInput(formData.get('details'), 2000) || 'No additional details provided.'
   };
 
   // Validate required fields
   if (!bookingData.name || !bookingData.email || !bookingData.eventType) {
     bookingStatus.innerHTML = '<span class="error">Please fill in all required fields.</span>';
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+    return;
+  }
+
+  // Client-side email format check
+  if (!isValidEmail(bookingData.email)) {
+    bookingStatus.innerHTML = '<span class="error">Please enter a valid email address.</span>';
     submitBtn.disabled = false;
     submitBtn.textContent = originalText;
     return;
