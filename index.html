@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumiera Studios</title>
+  <meta name="description" content="Lumiera Studios offers wedding, naming ceremony, birthday, and photoshoot bookings with private gallery downloads.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="#hero">
+        <span class="brand-mark">LS</span>
+        <span>Lumiera Studios</span>
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#booking">Book Online</a>
+        <a href="#client-uploads">Your Photos</a>
+        <a href="#gallery">Demo Gallery</a>
+        <a href="#contact">Contact</a>
+        <button id="dark-mode-toggle" class="dark-mode-btn" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero" id="hero">
+      <div class="hero-copy">
+        <p class="pill">Elegant photography for life's most meaningful moments</p>
+        <h1>Sources Studios</h1>
+        <p>We create timeless wedding, naming ceremony, birthday, and photoshoot imagery with a warm editorial feel. From the first consultation to the final downloadable gallery, every step is designed to feel effortless.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Book your session</a>
+          <a class="btn btn-secondary" href="#gallery">Open client gallery</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>What you get</h3>
+        <ul>
+          <li>Flexible booking for weddings, birthdays, naming ceremonies, and portraits</li>
+          <li>Private gallery access for easy sharing and downloads</li>
+          <li>Friendly planning support before and after your session</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container section" id="services">
+      <div class="section-heading">
+        <div>
+          <h2>Services for every celebration</h2>
+          <p>Choose the package that fits your event, from intimate gatherings to full-day celebrations.</p>
+        </div>
+      </div>
+      <div class="service-grid">
+        <article class="card">
+          <img src="images/wedding.jpg" alt="Wedding celebration">
+          <div class="card-body">
+            <h3>Weddings</h3>
+            <p>Full-day coverage, timeline planning, and a beautifully curated gallery for family and friends.</p>
+            <span class="pill">From ₪14,060</span>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Naming ceremony">
+          <div class="card-body">
+            <h3>Naming Ceremonies</h3>
+            <p>Soft, joyful portraits and candid moments for your little one's big day.</p>
+            <span class="pill">From ₪2,405</span>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Birthday party">
+          <div class="card-body">
+            <h3>Birthdays</h3>
+            <p>Vibrant party coverage with relaxed photos that feel natural and fun.</p>
+            <span class="pill">From ₪2,035</span>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Photoshoot session">
+          <div class="card-body">
+            <h3>Photoshoots</h3>
+            <p>Studio, lifestyle, and creative portrait sessions for personal milestones and branding.</p>
+            <span class="pill">From ₪1,665</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="booking">
+      <div class="section-heading">
+        <div>
+          <h2>Book online in minutes</h2>
+          <p>Share your event details and we will confirm your preferred date and package shortly.</p>
+        </div>
+      </div>
+      <div class="booking-grid">
+        <div class="booking-card">
+          <form id="booking-form">
+            <div class="form-row">
+              <label>Full name<input name="name" placeholder="Your name" required></label>
+              <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+            </div>
+            <div class="form-row">
+              <label>Event type<select name="event" required>
+                <option value="">Select an event</option>
+                <option>Wedding</option>
+                <option>Naming Ceremony</option>
+                <option>Birthday</option>
+                <option>Photoshoot</option>
+                <option>Other</option>
+              </select></label>
+              <label>Preferred date<input type="date" name="date"></label>
+            </div>
+            <label>Location<input name="location" placeholder="City or venue"></label>
+            <label>How many guests or participants?<input name="guests" placeholder="e.g. 150 guests"></label>
+            <label>Project details<textarea name="details" placeholder="Tell us about your vision, timeline, and anything special you want us to capture."></textarea></label>
+            <button class="btn btn-primary" type="submit">Request booking</button>
+            <p class="status" id="booking-status"></p>
+          </form>
+        </div>
+        <div class="booking-card">
+          <h3>What happens next</h3>
+          <ul>
+            <li>We reply within one business day with availability and pricing.</li>
+            <li>We can help you plan styling, timelines, and photo locations.</li>
+            <li>Your final gallery is delivered online for easy sharing and downloading.</li>
+          </ul>
+          <div class="quote">"Beautifully calm, natural, and full of feeling." </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="client-uploads">
+      <div class="section-heading">
+        <div>
+          <h2>Your photos ready</h2>
+          <p>We've prepared your gallery. Enter your unique access code below to view and download your high-resolution photos.</p>
+        </div>
+      </div>
+      <div class="gallery-access">
+        <form id="client-gallery-form">
+          <label style="display:flex;align-items:center;gap:8px;">Your access code<input id="client-code" placeholder="Enter your code" required></label>
+          <button class="btn btn-primary" type="submit">Access my gallery</button>
+        </form>
+        <button class="btn btn-secondary" id="download-client-selected" type="button">Download selected</button>
+      </div>
+      <p class="status" id="client-gallery-status">Demo codes: WEDDING-2026, BABY-2026, BIRTHDAY-2026</p>
+      <div class="gallery-grid" id="client-gallery-grid">
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Your photo">
+          <div class="gallery-card-body">
+            <div class="meta"><strong>Photo 1</strong><span>High-res</span></div>
+            <label><input type="checkbox" checked> Select for download</label>
+            <button class="btn btn-secondary download-client-btn" type="button">Download</button>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Your photo">
+          <div class="gallery-card-body">
+            <div class="meta"><strong>Photo 2</strong><span>High-res</span></div>
+            <label><input type="checkbox" checked> Select for download</label>
+            <button class="btn btn-secondary download-client-btn" type="button">Download</button>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Your photo">
+          <div class="gallery-card-body">
+            <div class="meta"><strong>Photo 3</strong><span>High-res</span></div>
+            <label><input type="checkbox" checked> Select for download</label>
+            <button class="btn btn-secondary download-client-btn" type="button">Download</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="gallery">
+      <div class="section-heading">
+        <div>
+          <h2>Private client gallery</h2>
+          <p>Unlock your gallery with the access code shared with you after the session, then download your favourite photos.</p>
+        </div>
+      </div>
+      <div class="gallery-access">
+        <form id="gallery-form">
+          <label style="display:flex;align-items:center;gap:8px;">Access code<input id="gallery-code" placeholder="Enter access code" required></label>
+          <button class="btn btn-primary" type="submit">Unlock gallery</button>
+        </form>
+        <button class="btn btn-secondary" id="download-selected" type="button">Download selected</button>
+      </div>
+      <p class="status" id="gallery-status">Demo access code: SOURCES2026 (Try it to see the gallery)</p>
+      <div class="gallery-grid" id="gallery-grid">
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Bride and groom portrait">
+          <div class="gallery-card-body">
+            <div class="meta"><strong>Wedding preview</strong><span>High-res</span></div>
+            <label><input type="checkbox" checked> Select for download</label>
+            <button class="btn btn-secondary download-btn" type="button">Download photo</button>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Naming ceremony portrait">
+          <div class="gallery-card-body">
+            <div class="meta"><strong>Naming ceremony</strong><span>High-res</span></div>
+            <label><input type="checkbox" checked> Select for download</label>
+            <button class="btn btn-secondary download-btn" type="button">Download photo</button>
+          </div>
+        </article>
+        <article class="gallery-card">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Birthday celebration">
+          <div class="gallery-card-body">
+            <div class="meta"><strong>Birthday moment</strong><span>High-res</span></div>
+            <label><input type="checkbox" checked> Select for download</label>
+            <button class="btn btn-secondary download-btn" type="button">Download photo</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="contact">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Let's create something beautiful</h3>
+          <p>Whether your celebration is intimate or grand, we would love to hear about it. Reach out for booking availability, pricing, and planning support.</p>
+          <p><strong>Email:</strong> <a href="mailto:baafielijah3@gmail.com">baafielijah3@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:0502962165">050-296-2165</a></p>
+        </div>
+        <div class="contact-card">
+          <h3>Book your moment</h3>
+          <p>Ready to capture your special day? Reach out to us with your event details and we'll get back to you within 24 hours. Let's create beautiful memories together.</p>
+          <a class="btn btn-primary" href="mailto:baafielijah3@gmail.com?subject=Booking%20Inquiry%20for%20Sources%20Studios">Email us now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Sources Studios</strong> Elegant photography for weddings, naming ceremonies, birthdays, and photoshoots
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,990 @@
+/**
+ * Sources Studios - Professional Photography Website
+ * Modern, elegant styling for wedding, event, and photoshoot bookings
+ */
+
+/* ============================================================================
+   ROOT VARIABLES - Color Palette & Design Tokens
+   ============================================================================ */
+
+:root {
+  /* Primary Colors */
+  --ink: #0d3b66;
+  --paper: #f0f7ff;
+  --white: #ffffff;
+
+  /* Secondary Colors */
+  --muted: #4a7ba7;
+  --sage: #2a9d8f;
+  --clay: #0096d6;
+  --rose: #a8dadc;
+
+  /* Neutral & Borders */
+  --border: #e8dfd4;
+  --light-bg: #fffdf9;
+  --error: #a74a2d;
+
+  /* Effects */
+  --shadow: 0 18px 50px rgba(31, 36, 31, 0.14);
+  --shadow-sm: 0 4px 12px rgba(31, 36, 31, 0.08);
+  --shadow-lg: 0 24px 64px rgba(31, 36, 31, 0.16);
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  /* Typography */
+  --font-primary: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra-bold: 800;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 180ms ease;
+  --transition-slow: 300ms ease;
+}
+
+/* Dark Mode Variables */
+body.dark-mode {
+  --ink: #f0f7ff;
+  --paper: #0d1b2a;
+  --white: #1a2f42;
+  --muted: #a8c5d8;
+  --sage: #4db8aa;
+  --border: #2a4a5f;
+  --light-bg: #1a2f42;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================================================
+   GLOBAL STYLES & RESET
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Reset default element styles */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul, ol {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* ============================================================================
+   LAYOUT & CONTAINER
+   ============================================================================ */
+
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* ============================================================================
+   HEADER & NAVIGATION
+   ============================================================================ */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(252, 248, 242, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(31, 36, 31, 0.08);
+  transition: all var(--transition-base);
+}
+
+header:shadow {
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) 0;
+  gap: var(--spacing-lg);
+}
+
+/* Brand Logo & Name */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-weight: var(--font-weight-extra-bold);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  transition: color var(--transition-base);
+}
+
+.brand:hover {
+  color: var(--clay);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-weight: var(--font-weight-bold);
+  font-size: 1.1rem;
+  transition: all var(--transition-base);
+}
+
+.brand:hover .brand-mark {
+  background: var(--clay);
+  transform: scale(1.05);
+}
+
+/* Navigation Menu */
+nav {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--muted);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  transition: color var(--transition-base);
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--clay);
+  transition: width var(--transition-base);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  padding: 0;
+}
+
+.dark-mode-btn:hover {
+  border-color: var(--clay);
+  background: rgba(0, 150, 214, 0.1);
+  transform: scale(1.1);
+}
+
+.dark-mode-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================================
+   BUTTONS
+   ============================================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-weight: var(--font-weight-extra-bold);
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-base);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Primary Button */
+.btn-primary {
+  background: var(--clay);
+  color: var(--white);
+  box-shadow: 0 12px 24px rgba(0, 150, 214, 0.25);
+}
+
+.btn-primary:hover {
+  background: #0078a8;
+  box-shadow: 0 16px 32px rgba(0, 150, 214, 0.35);
+}
+
+.btn-primary:active {
+  background: #005a80;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--paper);
+  border-color: var(--clay);
+  color: var(--clay);
+}
+
+/* ============================================================================
+   HERO SECTION
+   ============================================================================ */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr;
+  gap: var(--spacing-2xl);
+  padding: var(--spacing-3xl) 0 var(--spacing-xl);
+  align-items: center;
+}
+
+.hero-copy h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.02;
+  margin-bottom: var(--spacing-sm);
+  color: var(--ink);
+}
+
+.hero-copy p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: var(--spacing-md);
+  max-width: 640px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+/* Pill/Badge Style */
+.pill {
+  display: inline-block;
+  padding: 7px 10px;
+  border-radius: var(--radius-full);
+  background: #f7ece5;
+  color: var(--clay);
+  font-weight: var(--font-weight-extra-bold);
+  font-size: 0.9rem;
+  margin-bottom: var(--spacing-md);
+  letter-spacing: 0.03em;
+}
+
+/* Hero Card */
+.hero-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-base);
+}
+
+.hero-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.hero-card ul {
+  padding-left: var(--spacing-md);
+  margin: var(--spacing-sm) 0 0;
+  color: var(--muted);
+}
+
+.hero-card li {
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.6;
+}
+
+/* ============================================================================
+   SECTIONS
+   ============================================================================ */
+
+.section {
+  padding: var(--spacing-2xl) 0;
+}
+
+.section:nth-child(even) {
+  background: rgba(92, 113, 95, 0.02);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.section-heading h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  color: var(--ink);
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 560px;
+  font-size: 1.05rem;
+}
+
+/* ============================================================================
+   CARDS & GRID LAYOUTS
+   ============================================================================ */
+
+.card, .booking-card, .contact-card, .gallery-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: var(--spacing-md);
+}
+
+.card h3 {
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Grid Layouts */
+.service-grid, .gallery-grid {
+  display: grid;
+  gap: var(--spacing-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: none;
+}
+
+.gallery-grid.visible {
+  display: grid;
+}
+
+/* Client Gallery Grid */
+#client-gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: none;
+}
+
+#client-gallery-grid.visible {
+  display: grid;
+}
+
+/* ============================================================================
+   BOOKING SECTION
+   ============================================================================ */
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--spacing-lg);
+}
+
+.booking-card {
+  padding: var(--spacing-lg);
+}
+
+.booking-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.booking-card ul {
+  list-style: disc;
+  margin: var(--spacing-md) 0;
+}
+
+.booking-card li {
+  color: var(--muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Forms */
+.booking-card form {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: var(--font-weight-bold);
+  font-size: 0.97rem;
+  color: var(--ink);
+}
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-sm);
+  background: var(--light-bg);
+  color: var(--ink);
+  font-size: 0.95rem;
+  transition: all var(--transition-base);
+}
+
+input:hover, select:hover, textarea:hover {
+  border-color: var(--muted);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--clay);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(176, 93, 63, 0.1);
+}
+
+input:invalid, select:invalid, textarea:invalid {
+  border-color: var(--error);
+}
+
+textarea {
+  min-height: 112px;
+  resize: vertical;
+  font-family: var(--font-primary);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+}
+
+/* Form Status Messages */
+.status {
+  margin: var(--spacing-sm) 0 0;
+  font-weight: var(--font-weight-bold);
+  min-height: 24px;
+  font-size: 0.95rem;
+  color: var(--sage);
+}
+
+.error {
+  color: var(--error);
+}
+
+/* ============================================================================
+   GALLERY SECTION
+   ============================================================================ */
+
+.gallery-access {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--spacing-lg);
+}
+
+.gallery-access form {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.gallery-access label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.gallery-card {
+  overflow: hidden;
+}
+
+.gallery-card img {
+  height: 220px;
+  transition: transform var(--transition-base);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-card-body {
+  padding: var(--spacing-md);
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.gallery-card-body .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.gallery-card-body strong {
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+}
+
+.gallery-card .btn {
+  margin-top: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.85rem;
+}
+
+/* ============================================================================
+   QUOTE SECTION
+   ============================================================================ */
+
+.quote {
+  padding: var(--spacing-lg) 0 var(--spacing-md);
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  border-left: 3px solid var(--clay);
+  padding-left: var(--spacing-md);
+}
+
+/* ============================================================================
+   CONTACT SECTION
+   ============================================================================ */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.contact-card {
+  padding: var(--spacing-lg);
+}
+
+.contact-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.contact-card p {
+  color: var(--muted);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.7;
+}
+
+.contact-card strong {
+  color: var(--ink);
+  font-weight: var(--font-weight-bold);
+}
+
+.contact-card a {
+  color: var(--clay);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-base);
+}
+
+.contact-card a:hover {
+  color: #a04d33;
+}
+
+/* Contact card button styling */
+.contact-card .btn-primary {
+  display: block;
+  width: 100%;
+  padding: 18px 32px;
+  margin-top: var(--spacing-lg);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-extra-bold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+  white-space: normal;
+  line-height: 1.5;
+  box-shadow: 0 8px 20px rgba(0, 150, 214, 0.3);
+}
+
+.contact-card .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 150, 214, 0.4);
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+footer {
+  padding: var(--spacing-lg) 0 var(--spacing-2xl);
+  color: var(--muted);
+  font-size: 0.95rem;
+  background: rgba(92, 113, 95, 0.03);
+  border-top: 1px solid var(--border);
+}
+
+footer strong {
+  color: var(--ink);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ============================================================================
+   ANIMATIONS & TRANSITIONS
+   ============================================================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-copy {
+  animation: slideInLeft 0.6s var(--transition-base);
+}
+
+.hero-card {
+  animation: slideInRight 0.6s var(--transition-base);
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN - TABLETS & SMALLER DEVICES
+   ============================================================================ */
+
+@media (max-width: 860px) {
+  /* Layout adjustments */
+  .hero, .booking-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-grid, .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Navigation adjustments */
+  nav {
+    gap: var(--spacing-md);
+  }
+
+  nav a {
+    font-size: 0.95rem;
+  }
+
+  /* Typography */
+  .hero-copy h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  }
+
+  /* Spacing adjustments */
+  .section {
+    padding: var(--spacing-xl) 0;
+  }
+
+  .hero {
+    padding: var(--spacing-2xl) 0 var(--spacing-lg);
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN - MOBILE DEVICES
+   ============================================================================ */
+
+@media (max-width: 600px) {
+  /* Container */
+  .container {
+    width: calc(100% - 16px);
+  }
+
+  /* Header */
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  nav {
+    width: 100%;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  nav a {
+    display: block;
+    padding: var(--spacing-sm) 0;
+  }
+
+  /* Hero section */
+  .hero-copy p {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    gap: var(--spacing-sm);
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  /* Sections */
+  .section {
+    padding: var(--spacing-lg) 0;
+  }
+
+  .section-heading {
+    margin-bottom: var(--spacing-md);
+  }
+
+  /* Cards */
+  .card img {
+    height: 160px;
+  }
+
+  /* Gallery */
+  .gallery-access {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-md);
+  }
+
+  .gallery-access form {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .gallery-access form input,
+  .gallery-access form button {
+    width: 100%;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Quote */
+  .quote {
+    font-size: 1rem;
+    padding-left: var(--spacing-md);
+  }
+
+  /* Footer */
+  footer {
+    padding: var(--spacing-lg) 0;
+    font-size: 0.9rem;
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY & DARK MODE SUPPORT
+   ============================================================================ */
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -4px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  :root {
+    --shadow: 0 4px 8px rgba(31, 36, 31, 0.3);
+    --shadow-sm: 0 2px 4px rgba(31, 36, 31, 0.3);
+  }
+
+  .card, .booking-card, .contact-card {
+    border-width: 2px;
+  }
+}
+
+/* Dark mode support (if future needed) */
+@media (prefers-color-scheme: dark) {
+  /* Can add dark mode variables and overrides here in future */
+}
