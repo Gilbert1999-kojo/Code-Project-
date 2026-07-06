@@ -589,22 +589,21 @@ function initAdminUpload() {
         uploadPreset: CLOUDINARY_UPLOAD_PRESET,
         multiple:     true,
         resourceType: 'image',
-        maxFileSize:  25000000, // 25 MB per photo
+        maxFileSize:  100000000,   // 100 MB — allow full-size RAW/JPEG
         sources:      ['local', 'camera', 'url'],
-        folder:       'lumiera-studios',
+        folder:       'lumiera-studios/clients',
+        // ── Quality preservation ───────────────────────────────────────
+        clientAllowedFormats: ['jpg','jpeg','png','gif','webp','tiff','heic','heif','raw','cr2','nef','arw'],
+        maxImageWidth:  99999,     // no downscale
+        maxImageHeight: 99999,     // no downscale
+        cropping:       false,     // never crop
+        // ──────────────────────────────────────────────────────────────
         styles: {
           palette: {
-            window:      '#FFFFFF',
-            windowBorder:'#ff6a00',
-            tabIcon:     '#ff6a00',
-            link:        '#ff6a00',
-            action:      '#ff6a00',
-            textDark:    '#0a0a0a',
-            textLight:   '#FFFFFF',
-            inProgress:  '#ff6a00',
-            complete:    '#22a06b',
-            error:       '#cc3300',
-            sourceBg:    '#fafafa'
+            window:'#FFFFFF',windowBorder:'#ff6a00',tabIcon:'#ff6a00',
+            link:'#ff6a00',action:'#ff6a00',textDark:'#0a0a0a',
+            textLight:'#FFFFFF',inProgress:'#ff6a00',complete:'#22a06b',
+            error:'#cc3300',sourceBg:'#fafafa'
           }
         }
       }, function(error, result) {
@@ -616,7 +615,8 @@ function initAdminUpload() {
           var info = result.info;
           _uploadedFiles.push({
             name:     info.original_filename || 'photo',
-            url:      info.secure_url,
+            url:      info.secure_url,          // original quality URL
+            origUrl:  info.secure_url.replace('/upload/', '/upload/fl_attachment/'), // force full download
             publicId: info.public_id
           });
           // Add live preview
@@ -650,6 +650,18 @@ function initAdminUpload() {
   saveBtn.addEventListener('click', saveAdminGallery);
   clearBtn.addEventListener('click', clearAdminUpload);
 
+  // Auto-generate access code from client name
+  var genBtn = document.getElementById('generate-code-btn');
+  if (genBtn) {
+    genBtn.addEventListener('click', function() {
+      var name = document.getElementById('upload-client-name').value.trim();
+      var year = new Date().getFullYear();
+      var rand = Math.random().toString(36).substr(2,4).toUpperCase();
+      var base = name ? name.split(/\s+/)[0].toUpperCase().replace(/[^A-Z]/g,'') : 'CLIENT';
+      document.getElementById('upload-access-code').value = base + '-' + year + '-' + rand;
+    });
+  }
+
   logoutBtn.addEventListener('click', function() {
     document.getElementById('admin-panel').style.display = 'none';
     document.getElementById('admin-login-panel').style.display = 'block';
@@ -670,12 +682,16 @@ function saveAdminGallery() {
   _savedGalleries[accessCode] = {
     client:     clientName,
     photoCount: _uploadedFiles.length,
-    urls:       _uploadedFiles.map(function(f) { return f.url; }), // permanent Cloudinary URLs
+    urls:       _uploadedFiles.map(function(f) { return f.url; }),
     created:    new Date().toLocaleDateString()
   };
-  _persistGalleries(); // galleries now survive browser refresh & new sessions
+  _persistGalleries();
 
-  statusEl.textContent = '\u2713 Gallery saved permanently! Share this code with ' + clientName + ': ' + accessCode;
+  // Show prominent copy-able success message
+  statusEl.innerHTML = '\u2713 Gallery saved! Client code: <strong style="font-size:1.1em;color:var(--orange)">' +
+    escapeHtmlAttr(accessCode) + '</strong> ' +
+    '<button type="button" onclick="navigator.clipboard.writeText(\'' + escapeHtmlAttr(accessCode) + '\').then(function(){this.textContent=\'Copied!\'},function(){}).bind(this)" ' +
+    'style="background:var(--orange);color:#fff;border:none;border-radius:6px;padding:3px 10px;cursor:pointer;font-size:0.85rem;margin-left:6px">\uD83D\uDCCB Copy</button>';
   statusEl.className = 'status';
   renderSavedGalleries();
 
@@ -714,9 +730,24 @@ function renderSavedGalleries() {
           g.photoCount + ' photo' + (g.photoCount !== 1 ? 's' : '') +
           ' &bull; ' + escapeHtmlAttr(g.created) + '</span>' +
       '</div>' +
-      '<button class="delete-gallery-btn" data-code="' + escapeHtmlAttr(code) + '" type="button">Delete</button>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button class="btn btn-secondary copy-code-btn" data-code="' + escapeHtmlAttr(code) + '" type="button" style="padding:6px 12px;font-size:0.8rem">\uD83D\uDCCB Copy code</button>' +
+        '<button class="delete-gallery-btn" data-code="' + escapeHtmlAttr(code) + '" type="button">Delete</button>' +
+      '</div>' +
     '</div>';
   }).join('');
+
+  list.querySelectorAll('.copy-code-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var c = btn.getAttribute('data-code');
+      navigator.clipboard.writeText(c).then(function() {
+        btn.textContent = '\u2713 Copied!';
+        setTimeout(function() { btn.textContent = '\uD83D\uDCCB Copy code'; }, 2000);
+      }).catch(function() {
+        prompt('Copy this code and share it with your client:', c);
+      });
+    });
+  });
 
   list.querySelectorAll('.delete-gallery-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
@@ -810,8 +841,10 @@ function openPortfolioWidget(slotKey) {
   cloudinary.createUploadWidget({
     cloudName:    CLOUDINARY_CLOUD_NAME,
     uploadPreset: CLOUDINARY_UPLOAD_PRESET,
-    multiple: false, resourceType: 'image', maxFileSize: 25000000,
+    multiple: false, resourceType: 'image', maxFileSize: 100000000,
     sources: ['local','camera','url'], folder: 'lumiera-studios/portfolio',
+    clientAllowedFormats: ['jpg','jpeg','png','gif','webp','tiff','heic','heif'],
+    maxImageWidth: 99999, maxImageHeight: 99999, cropping: false,
     styles: { palette: { window:'#FFFFFF',windowBorder:'#ff6a00',tabIcon:'#ff6a00',
       link:'#ff6a00',action:'#ff6a00',textDark:'#0a0a0a',textLight:'#FFFFFF',
       inProgress:'#ff6a00',complete:'#22a06b',error:'#cc3300',sourceBg:'#fafafa' } }

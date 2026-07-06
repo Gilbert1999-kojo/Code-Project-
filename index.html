@@ -177,7 +177,10 @@
                 <input id="upload-client-name" placeholder="e.g. The Johnsons" maxlength="100">
               </label>
               <label>Access code for client
-                <input id="upload-access-code" placeholder="e.g. WEDDING-2025" maxlength="50">
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input id="upload-access-code" placeholder="e.g. JOHNSON-2026" maxlength="50" style="flex:1">
+                  <button class="btn btn-secondary" id="generate-code-btn" type="button" title="Auto-generate a code" style="white-space:nowrap;padding:10px 14px;">⚡ Generate</button>
+                </div>
               </label>
             </div>
 
