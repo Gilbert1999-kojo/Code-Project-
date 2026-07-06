@@ -1,5 +1,5 @@
-/**
- * Sources Studios - Professional Photography Website
+﻿/**
+ * Lumiera Studios - Professional Photography Website
  * Handles bookings, gallery access, photo downloads, and user interactions
  */
 
@@ -7,7 +7,7 @@
 // DARK MODE
 // ============================================================================
 
-// Step 1: one-time migration — wipe any stale preference from old sessions
+// Step 1: one-time migration â€” wipe any stale preference from old sessions
 // so the site can never get permanently stuck in dark mode.
 try {
   if (localStorage.getItem('dmv') !== '3') {
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 /**
  * Strip characters that could be used for injection attacks.
- * The server also validates — this is defence-in-depth.
+ * The server also validates â€” this is defence-in-depth.
  */
 function sanitizeInput(str, maxLength = 200) {
   if (!str) return '';
@@ -116,7 +116,7 @@ function handleBookingSubmit(event) {
   .then(response => response.json())
   .then(data => {
     if (data.success) {
-      bookingStatus.innerHTML = '<span style="color: #2a9d8f;">✓ Booking request sent successfully! Check your email for confirmation.</span>';
+      bookingStatus.innerHTML = '<span style="color: #2a9d8f;">âœ“ Booking request sent successfully! Check your email for confirmation.</span>';
       bookingForm.reset();
     } else {
       throw new Error(data.message || 'Unknown error');
@@ -174,7 +174,7 @@ const downloadSelectedBtn = document.getElementById('download-selected');
 
 // Demo access codes for different event types
 const GALLERY_CODES = {
-  'SOURCES2026': 'Full Gallery Access',
+  'LUMIERA2026': 'Full Gallery Access',
   'WEDDING2026': 'Wedding Preview',
   'BABY2026': 'Naming Ceremony Preview',
   'BIRTHDAY2026': 'Birthday Gallery'
@@ -197,13 +197,13 @@ function handleGalleryAccess(event) {
   if (GALLERY_CODES[code]) {
     // Access granted
     galleryGrid.classList.add('visible');
-    galleryStatus.innerHTML = `<span style="color: #5c715f;">✓ Gallery unlocked (${GALLERY_CODES[code]}). Select photos below and download.</span>`;
+    galleryStatus.innerHTML = `<span style="color: #5c715f;">âœ“ Gallery unlocked (${GALLERY_CODES[code]}). Select photos below and download.</span>`;
     galleryCodeInput.disabled = true;
     galleryForm.querySelector('button[type="submit"]').disabled = true;
   } else {
     // Access denied
     galleryGrid.classList.remove('visible');
-    galleryStatus.innerHTML = `<span class="error">✗ Invalid access code. Try SOURCES2026 for the demo gallery.</span>`;
+    galleryStatus.innerHTML = `<span class="error">âœ— Invalid access code. Try LUMIERA2026 for the demo gallery.</span>`;
     galleryCodeInput.value = '';
   }
 }
@@ -223,7 +223,7 @@ function handleIndividualDownload(event) {
 
   const imageUrl = card.querySelector('img').src;
   const imageName = card.querySelector('strong')?.textContent || 'photo';
-  const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-sources-studios.jpg`;
+  const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-lumiera-studios.jpg`;
 
   downloadImageFile(imageUrl, filename);
 }
@@ -236,7 +236,7 @@ if (downloadSelectedBtn) {
 function handleBatchDownload() {
   // Check if gallery is unlocked
   if (!galleryGrid.classList.contains('visible')) {
-    galleryStatus.innerHTML = '<span class="error">✗ Please unlock the gallery first.</span>';
+    galleryStatus.innerHTML = '<span class="error">âœ— Please unlock the gallery first.</span>';
     return;
   }
 
@@ -246,7 +246,7 @@ function handleBatchDownload() {
   ];
 
   if (selectedCheckboxes.length === 0) {
-    galleryStatus.innerHTML = '<span class="error">✗ Please select at least one photo to download.</span>';
+    galleryStatus.innerHTML = '<span class="error">âœ— Please select at least one photo to download.</span>';
     return;
   }
 
@@ -258,13 +258,13 @@ function handleBatchDownload() {
       const card = checkbox.closest('.gallery-card');
       const imageUrl = card.querySelector('img').src;
       const imageName = card.querySelector('strong')?.textContent || 'photo';
-      const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-sources-studios.jpg`;
+      const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-lumiera-studios.jpg`;
 
       downloadImageFile(imageUrl, filename);
     }, index * 400); // Stagger downloads by 400ms each
   });
 
-  galleryStatus.innerHTML = '<span style="color: #5c715f;">✓ Your photos are downloading now. Check your downloads folder.</span>';
+  galleryStatus.innerHTML = '<span style="color: #5c715f;">âœ“ Your photos are downloading now. Check your downloads folder.</span>';
 
   // Reset message after 4 seconds
   setTimeout(() => {
@@ -316,7 +316,7 @@ const clientGalleryGrid = document.getElementById('client-gallery-grid');
 const clientGalleryStatus = document.getElementById('client-gallery-status');
 const downloadClientSelectedBtn = document.getElementById('download-client-selected');
 
-// Client access codes mapped to their galleries
+// Built-in demo codes
 const CLIENT_CODES = {
   'WEDDING-2026': 'Wedding Gallery',
   'BABY-2026': 'Baby/Naming Ceremony Gallery',
@@ -330,24 +330,45 @@ if (clientGalleryForm) {
 
 function handleClientGalleryAccess(event) {
   event.preventDefault();
-
   const code = clientCodeInput.value.trim().toUpperCase();
-
   if (!code) {
     clientGalleryStatus.innerHTML = '<span class="error">Please enter your access code.</span>';
     return;
   }
 
-  if (CLIENT_CODES[code]) {
-    // Access granted
+  // First check admin-uploaded galleries
+  var adminGallery = _savedGalleries && _savedGalleries[code];
+  if (adminGallery && adminGallery.urls && adminGallery.urls.length) {
+    // Render admin-uploaded photos dynamically
+    clientGalleryGrid.innerHTML = adminGallery.urls.map(function(url, i) {
+      return '<article class="client-photo-card">' +
+        '<img src="' + url + '" alt="Photo ' + (i+1) + '">' +
+        '<div class="client-photo-card-body">' +
+        '<div class="meta"><strong>Photo ' + (i+1) + '</strong><span>High-res</span></div>' +
+        '<label><input type="checkbox" checked> Select</label>' +
+        '<button class="btn btn-secondary download-client-btn" type="button">Download</button>' +
+        '</div></article>';
+    }).join('');
     clientGalleryGrid.classList.add('visible');
-    clientGalleryStatus.innerHTML = `<span style="color: #2a9d8f;">✓ Gallery unlocked (${CLIENT_CODES[code]}). Download your photos below.</span>`;
+    clientGalleryStatus.innerHTML = '<span style="color:var(--success)">\u2713 Gallery unlocked (' + adminGallery.client + '). Download your photos below.</span>';
+    clientCodeInput.disabled = true;
+    clientGalleryForm.querySelector('button[type="submit"]').disabled = true;
+    // Wire up new download buttons
+    clientGalleryGrid.querySelectorAll('.download-client-btn').forEach(function(btn) {
+      btn.addEventListener('click', handleClientIndividualDownload);
+    });
+    return;
+  }
+
+  // Fall back to built-in demo codes
+  if (CLIENT_CODES[code]) {
+    clientGalleryGrid.classList.add('visible');
+    clientGalleryStatus.innerHTML = `<span style="color:var(--success)">âœ“ Gallery unlocked (${CLIENT_CODES[code]}). Download your photos below.</span>`;
     clientCodeInput.disabled = true;
     clientGalleryForm.querySelector('button[type="submit"]').disabled = true;
   } else {
-    // Access denied
     clientGalleryGrid.classList.remove('visible');
-    clientGalleryStatus.innerHTML = `<span class="error">✗ Invalid access code. Please check your code and try again.</span>`;
+    clientGalleryStatus.innerHTML = '<span class="error">âœ— Invalid access code. Please check your code and try again.</span>';
     clientCodeInput.value = '';
   }
 }
@@ -363,7 +384,7 @@ function handleClientIndividualDownload(event) {
 
   const imageUrl = card.querySelector('img').src;
   const imageName = card.querySelector('strong')?.textContent || 'photo';
-  const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-sources-studios.jpg`;
+  const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-lumiera-studios.jpg`;
 
   downloadImageFile(imageUrl, filename);
 }
@@ -376,7 +397,7 @@ if (downloadClientSelectedBtn) {
 function handleClientBatchDownload() {
   // Check if gallery is unlocked
   if (!clientGalleryGrid.classList.contains('visible')) {
-    clientGalleryStatus.innerHTML = '<span class="error">✗ Please unlock the gallery first with your access code.</span>';
+    clientGalleryStatus.innerHTML = '<span class="error">âœ— Please unlock the gallery first with your access code.</span>';
     return;
   }
 
@@ -386,7 +407,7 @@ function handleClientBatchDownload() {
   ];
 
   if (selectedCheckboxes.length === 0) {
-    clientGalleryStatus.innerHTML = '<span class="error">✗ Please select at least one photo to download.</span>';
+    clientGalleryStatus.innerHTML = '<span class="error">âœ— Please select at least one photo to download.</span>';
     return;
   }
 
@@ -398,13 +419,13 @@ function handleClientBatchDownload() {
       const card = checkbox.closest('.gallery-card');
       const imageUrl = card.querySelector('img').src;
       const imageName = card.querySelector('strong')?.textContent || 'photo';
-      const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-sources-studios.jpg`;
+      const filename = `${imageName.toLowerCase().replace(/\s+/g, '-')}-lumiera-studios.jpg`;
 
       downloadImageFile(imageUrl, filename);
     }, index * 400); // Stagger downloads by 400ms each
   });
 
-  clientGalleryStatus.innerHTML = '<span style="color: #2a9d8f;">✓ Your photos are downloading now. Check your downloads folder.</span>';
+  clientGalleryStatus.innerHTML = '<span style="color: #2a9d8f;">âœ“ Your photos are downloading now. Check your downloads folder.</span>';
 
   // Reset message after 4 seconds
   setTimeout(() => {
@@ -501,8 +522,305 @@ function isValidEmail(email) {
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('Sources Studios website loaded successfully');
-
-  // Initialize any tooltips or popovers if needed
-  // Initialize analytics if needed
+  // Initialize admin upload system
+  initAdminUpload();
 });
+
+// ============================================================================
+// ADMIN UPLOAD SYSTEM â€” powered by Cloudinary (permanent cloud storage)
+// ============================================================================
+
+// â”€â”€ Cloudinary config â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+var CLOUDINARY_CLOUD_NAME   = 'uwkndfad';      // your cloud name
+var CLOUDINARY_UPLOAD_PRESET = 'lumiera-upload'; // unsigned upload preset name
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+var _uploadedFiles  = []; // { name, url, publicId } â€” permanent Cloudinary URLs
+var _savedGalleries = {}; // { 'CODE': { client, photoCount, urls, created } }
+
+// Load ALL gallery data (including URLs) from localStorage â€” now fully persistent
+(function() {
+  try {
+    var stored = localStorage.getItem('ls_galleries_v2');
+    if (stored) _savedGalleries = JSON.parse(stored);
+  } catch(e) { _savedGalleries = {}; }
+})();
+
+// Persist full gallery data including Cloudinary URLs (just tiny strings)
+function _persistGalleries() {
+  try {
+    localStorage.setItem('ls_galleries_v2', JSON.stringify(_savedGalleries));
+  } catch(e) {}
+}
+
+function initAdminUpload() {
+  var loginForm  = document.getElementById('admin-login-form');
+  var uploadBtn  = document.getElementById('cloudinary-upload-btn');
+  var saveBtn    = document.getElementById('save-gallery-btn');
+  var clearBtn   = document.getElementById('clear-upload-btn');
+  var logoutBtn  = document.getElementById('admin-logout-btn');
+
+  if (!loginForm) return;
+
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var code     = document.getElementById('admin-code-input').value.trim().toUpperCase();
+    var statusEl = document.getElementById('admin-login-status');
+    if (code === 'LUMIERA-ADMIN') {
+      document.getElementById('admin-login-panel').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      renderSavedGalleries();
+      renderPortfolioManager();
+    } else {
+      statusEl.textContent = 'Incorrect admin code. Please try again.';
+      statusEl.className = 'status error';
+    }
+  });
+
+  // Open Cloudinary Upload Widget
+  if (uploadBtn) {
+    uploadBtn.addEventListener('click', function() {
+      if (typeof cloudinary === 'undefined') {
+        alert('Cloudinary widget failed to load. Please check your internet connection.');
+        return;
+      }
+      var widget = cloudinary.createUploadWidget({
+        cloudName:    CLOUDINARY_CLOUD_NAME,
+        uploadPreset: CLOUDINARY_UPLOAD_PRESET,
+        multiple:     true,
+        resourceType: 'image',
+        maxFileSize:  25000000, // 25 MB per photo
+        sources:      ['local', 'camera', 'url'],
+        folder:       'lumiera-studios',
+        styles: {
+          palette: {
+            window:      '#FFFFFF',
+            windowBorder:'#ff6a00',
+            tabIcon:     '#ff6a00',
+            link:        '#ff6a00',
+            action:      '#ff6a00',
+            textDark:    '#0a0a0a',
+            textLight:   '#FFFFFF',
+            inProgress:  '#ff6a00',
+            complete:    '#22a06b',
+            error:       '#cc3300',
+            sourceBg:    '#fafafa'
+          }
+        }
+      }, function(error, result) {
+        if (error) {
+          console.error('Cloudinary upload error:', error);
+          return;
+        }
+        if (result && result.event === 'success') {
+          var info = result.info;
+          _uploadedFiles.push({
+            name:     info.original_filename || 'photo',
+            url:      info.secure_url,
+            publicId: info.public_id
+          });
+          // Add live preview
+          var grid = document.getElementById('upload-preview-grid');
+          var item = document.createElement('div');
+          item.className = 'upload-preview-item';
+          var img = document.createElement('img');
+          img.src = info.secure_url;
+          img.alt = info.original_filename || 'photo';
+          var btn = document.createElement('button');
+          btn.className = 'remove-btn';
+          btn.type = 'button';
+          btn.title = 'Remove from list';
+          btn.textContent = '\u2715';
+          (function(secureUrl) {
+            btn.addEventListener('click', function(e) {
+              e.stopPropagation();
+              _uploadedFiles = _uploadedFiles.filter(function(f) { return f.url !== secureUrl; });
+              item.remove();
+            });
+          })(info.secure_url);
+          item.appendChild(img);
+          item.appendChild(btn);
+          grid.appendChild(item);
+        }
+      });
+      widget.open();
+    });
+  }
+
+  saveBtn.addEventListener('click', saveAdminGallery);
+  clearBtn.addEventListener('click', clearAdminUpload);
+
+  logoutBtn.addEventListener('click', function() {
+    document.getElementById('admin-panel').style.display = 'none';
+    document.getElementById('admin-login-panel').style.display = 'block';
+    document.getElementById('admin-code-input').value = '';
+    clearAdminUpload();
+  });
+}
+
+function saveAdminGallery() {
+  var clientName = document.getElementById('upload-client-name').value.trim();
+  var accessCode = document.getElementById('upload-access-code').value.trim().toUpperCase();
+  var statusEl   = document.getElementById('upload-status');
+
+  if (!clientName)            { statusEl.textContent = 'Please enter the client name.'; statusEl.className = 'status error'; return; }
+  if (!accessCode)            { statusEl.textContent = 'Please enter an access code.'; statusEl.className = 'status error'; return; }
+  if (!_uploadedFiles.length) { statusEl.textContent = 'Please upload at least one photo first.'; statusEl.className = 'status error'; return; }
+
+  _savedGalleries[accessCode] = {
+    client:     clientName,
+    photoCount: _uploadedFiles.length,
+    urls:       _uploadedFiles.map(function(f) { return f.url; }), // permanent Cloudinary URLs
+    created:    new Date().toLocaleDateString()
+  };
+  _persistGalleries(); // galleries now survive browser refresh & new sessions
+
+  statusEl.textContent = '\u2713 Gallery saved permanently! Share this code with ' + clientName + ': ' + accessCode;
+  statusEl.className = 'status';
+  renderSavedGalleries();
+
+  document.getElementById('upload-client-name').value = '';
+  document.getElementById('upload-access-code').value = '';
+  _uploadedFiles = [];
+  document.getElementById('upload-preview-grid').innerHTML = '';
+}
+
+function clearAdminUpload() {
+  _uploadedFiles = [];
+  var grid = document.getElementById('upload-preview-grid');
+  var name = document.getElementById('upload-client-name');
+  var code = document.getElementById('upload-access-code');
+  var stat = document.getElementById('upload-status');
+  if (grid) grid.innerHTML = '';
+  if (name) name.value = '';
+  if (code) code.value = '';
+  if (stat) stat.textContent = '';
+}
+
+function renderSavedGalleries() {
+  var list = document.getElementById('saved-galleries-list');
+  if (!list) return;
+  var keys = Object.keys(_savedGalleries);
+  if (!keys.length) {
+    list.innerHTML = '<p style="color:var(--muted);font-size:0.95rem">No galleries saved yet.</p>';
+    return;
+  }
+  list.innerHTML = keys.map(function(code) {
+    var g = _savedGalleries[code];
+    return '<div class="saved-gallery-item">' +
+      '<div class="saved-gallery-info">' +
+        '<strong>' + escapeHtmlAttr(g.client) + '</strong>' +
+        '<span>Code: <strong>' + escapeHtmlAttr(code) + '</strong> &bull; ' +
+          g.photoCount + ' photo' + (g.photoCount !== 1 ? 's' : '') +
+          ' &bull; ' + escapeHtmlAttr(g.created) + '</span>' +
+      '</div>' +
+      '<button class="delete-gallery-btn" data-code="' + escapeHtmlAttr(code) + '" type="button">Delete</button>' +
+    '</div>';
+  }).join('');
+
+  list.querySelectorAll('.delete-gallery-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var c = btn.getAttribute('data-code');
+      delete _savedGalleries[c];
+      _persistGalleries();
+      renderSavedGalleries();
+    });
+  });
+}
+
+// HTML attribute-safe escape
+function escapeHtmlAttr(str) {
+  return String(str || '')
+    .replace(/&/g,'&amp;').replace(/"/g,'&quot;')
+    .replace(/'/g,'&#039;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ============================================================================
+// PORTFOLIO MANAGER — replace placeholder images with your own work
+// ============================================================================
+
+var _portfolioPhotos = {};
+
+// Load saved portfolio photos and apply to page on load
+(function() {
+  try {
+    var stored = localStorage.getItem('ls_portfolio_v1');
+    if (stored) _portfolioPhotos = JSON.parse(stored);
+  } catch(e) { _portfolioPhotos = {}; }
+  applyPortfolioPhotos();
+})();
+
+function applyPortfolioPhotos() {
+  Object.keys(_portfolioPhotos).forEach(function(key) {
+    var img = document.querySelector('[data-portfolio="' + key + '"]');
+    if (img && _portfolioPhotos[key]) img.src = _portfolioPhotos[key];
+  });
+}
+
+function _persistPortfolio() {
+  try { localStorage.setItem('ls_portfolio_v1', JSON.stringify(_portfolioPhotos)); } catch(e) {}
+}
+
+var PORTFOLIO_SLOTS = [
+  { key: 'weddings',    label: 'Weddings cover' },
+  { key: 'naming',      label: 'Naming Ceremony cover' },
+  { key: 'birthdays',   label: 'Birthdays cover' },
+  { key: 'photoshoots', label: 'Photoshoots cover' },
+  { key: 'demo-1',      label: 'Demo Gallery 1' },
+  { key: 'demo-2',      label: 'Demo Gallery 2' },
+  { key: 'demo-3',      label: 'Demo Gallery 3' }
+];
+
+function renderPortfolioManager() {
+  var container = document.getElementById('portfolio-manager');
+  if (!container) return;
+
+  container.innerHTML = PORTFOLIO_SLOTS.map(function(slot) {
+    var live = document.querySelector('[data-portfolio="' + slot.key + '"]');
+    var src = _portfolioPhotos[slot.key] || (live ? live.src : '');
+    var isCustom = !!_portfolioPhotos[slot.key];
+    return '<div class="portfolio-slot">' +
+      '<img class="portfolio-slot-img" src="' + (src || '') + '" alt="' + escapeHtmlAttr(slot.label) + '">' +
+      '<div class="portfolio-slot-body">' +
+        '<span>' + escapeHtmlAttr(slot.label) + (isCustom ? ' \u2713' : '') + '</span>' +
+        '<button class="btn btn-secondary portfolio-change-btn" data-key="' + escapeHtmlAttr(slot.key) + '" type="button">' + (isCustom ? 'Replace' : 'Upload photo') + '</button>' +
+        (isCustom ? '<button class="btn btn-secondary portfolio-remove-btn" data-key="' + escapeHtmlAttr(slot.key) + '" type="button" style="color:var(--error);border-color:var(--error)">Remove</button>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  container.querySelectorAll('.portfolio-change-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() { openPortfolioWidget(btn.getAttribute('data-key')); });
+  });
+  container.querySelectorAll('.portfolio-remove-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var k = btn.getAttribute('data-key');
+      delete _portfolioPhotos[k];
+      _persistPortfolio();
+      applyPortfolioPhotos();
+      renderPortfolioManager();
+    });
+  });
+}
+
+function openPortfolioWidget(slotKey) {
+  if (typeof cloudinary === 'undefined') {
+    alert('Cloudinary widget could not load. Check your internet connection.'); return;
+  }
+  cloudinary.createUploadWidget({
+    cloudName:    CLOUDINARY_CLOUD_NAME,
+    uploadPreset: CLOUDINARY_UPLOAD_PRESET,
+    multiple: false, resourceType: 'image', maxFileSize: 25000000,
+    sources: ['local','camera','url'], folder: 'lumiera-studios/portfolio',
+    styles: { palette: { window:'#FFFFFF',windowBorder:'#ff6a00',tabIcon:'#ff6a00',
+      link:'#ff6a00',action:'#ff6a00',textDark:'#0a0a0a',textLight:'#FFFFFF',
+      inProgress:'#ff6a00',complete:'#22a06b',error:'#cc3300',sourceBg:'#fafafa' } }
+  }, function(error, result) {
+    if (!error && result && result.event === 'success') {
+      _portfolioPhotos[slotKey] = result.info.secure_url;
+      _persistPortfolio();
+      applyPortfolioPhotos();
+      renderPortfolioManager();
+    }
+  }).open();
+}

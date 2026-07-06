@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sources Studios</title>
-  <meta name="description" content="Sources Studios offers wedding, naming ceremony, birthday, and photoshoot bookings with private gallery downloads.">
+  <title>Lumiera Studios</title>
+  <meta name="description" content="Lumiera Studios offers wedding, naming ceremony, birthday, and photoshoot bookings with private gallery downloads.">
   <!-- Security headers (non-blocking) -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
   <link rel="stylesheet" href="style.css">
+  <!-- Cloudinary Upload Widget -->
+  <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
 </head>
 <body>
   <header>
@@ -21,6 +23,7 @@
       <nav>
         <a href="#services">Services</a>
         <a href="#booking">Book Online</a>
+        <a href="#admin-upload">Upload Photos</a>
         <a href="#client-uploads">Your Photos</a>
         <a href="#gallery">Demo Gallery</a>
         <a href="#contact">Contact</a>
@@ -33,7 +36,7 @@
     <section class="container hero" id="hero">
       <div class="hero-copy">
         <p class="pill">Elegant photography for life's most meaningful moments</p>
-        <h1>Sources <span>Studios</span></h1>
+        <h1>Lumiera <span>Studios</span></h1>
         <p>We create timeless wedding, naming ceremony, birthday, and photoshoot imagery with a warm editorial feel. From the first consultation to the final downloadable gallery, every step is designed to feel effortless.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#booking">Book your session</a>
@@ -59,7 +62,7 @@
       </div>
       <div class="service-grid">
         <article class="card">
-          <img src="images/wedding.jpg" alt="Wedding celebration">
+          <img data-portfolio="weddings" src="images/wedding.jpg" alt="Wedding celebration">
           <div class="card-body">
             <h3>Weddings</h3>
             <p>Full-day coverage, timeline planning, and a beautifully curated gallery for family and friends.</p>
@@ -67,7 +70,7 @@
           </div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Naming ceremony">
+          <img data-portfolio="naming" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Naming ceremony">
           <div class="card-body">
             <h3>Naming Ceremonies</h3>
             <p>Soft, joyful portraits and candid moments for your little one's big day.</p>
@@ -75,7 +78,7 @@
           </div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Birthday party">
+          <img data-portfolio="birthdays" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Birthday party">
           <div class="card-body">
             <h3>Birthdays</h3>
             <p>Vibrant party coverage with relaxed photos that feel natural and fun.</p>
@@ -83,7 +86,7 @@
           </div>
         </article>
         <article class="card">
-          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Photoshoot session">
+          <img data-portfolio="photoshoots" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" alt="Photoshoot session">
           <div class="card-body">
             <h3>Photoshoots</h3>
             <p>Studio, lifestyle, and creative portrait sessions for personal milestones and branding.</p>
@@ -134,6 +137,89 @@
           </ul>
           <div class="quote">"Beautifully calm, natural, and full of feeling." </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ADMIN UPLOAD SECTION
+    ============================================================ -->
+    <section class="container section" id="admin-upload">
+      <div class="section-heading">
+        <div>
+          <h2>Upload photos for a client</h2>
+          <p>Photographer admin area — log in to create a private gallery and share the access code with your client.</p>
+        </div>
+      </div>
+
+      <!-- Admin login -->
+      <div id="admin-login-panel">
+        <div class="booking-card upload-login-card">
+          <h3>Admin login</h3>
+          <form id="admin-login-form">
+            <label>Admin code
+              <input type="password" id="admin-code-input" placeholder="Enter your admin code" required maxlength="60" autocomplete="off">
+            </label>
+            <button class="btn btn-primary" type="submit">Unlock admin panel</button>
+            <p class="status" id="admin-login-status"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin panel (shown after login) -->
+      <div id="admin-panel" style="display:none">
+        <div class="booking-grid">
+
+          <!-- Upload form -->
+          <div class="booking-card">
+            <h3>New client gallery</h3>
+            <div class="form-row">
+              <label>Client name
+                <input id="upload-client-name" placeholder="e.g. The Johnsons" maxlength="100">
+              </label>
+              <label>Access code for client
+                <input id="upload-access-code" placeholder="e.g. WEDDING-2025" maxlength="50">
+              </label>
+            </div>
+
+            <!-- Cloudinary upload zone -->
+            <div class="upload-zone" id="upload-zone">
+              <div class="upload-zone-inner">
+                <span class="upload-icon">☁️</span>
+                <p>Photos upload directly to cloud</p>
+                <p class="upload-sub">Stored permanently — available on any device</p>
+                <button class="btn btn-primary" id="cloudinary-upload-btn" type="button">Upload photos</button>
+              </div>
+            </div>
+
+            <div class="upload-preview-grid" id="upload-preview-grid"></div>
+
+            <div class="upload-actions">
+              <button class="btn btn-primary" id="save-gallery-btn" type="button">Save gallery</button>
+              <button class="btn btn-secondary" id="clear-upload-btn" type="button">Clear</button>
+            </div>
+            <p class="status" id="upload-status"></p>
+          </div>
+
+          <!-- Saved galleries list -->
+          <div class="booking-card">
+            <h3>Saved galleries</h3>
+            <div id="saved-galleries-list">
+              <p style="color:var(--muted);font-size:0.95rem">No galleries saved yet. Upload photos and save a gallery to see it here.</p>
+            </div>
+            <button class="btn btn-secondary" id="admin-logout-btn" type="button" style="margin-top:var(--s6)">Log out</button>
+          </div>
+
+        </div>
+
+        <!-- Portfolio photo manager -->
+        <div class="booking-card" style="margin-top:var(--s6)">
+          <h3>Portfolio &amp; showcase photos</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:var(--s5)">Replace the placeholder images on your site with your own real client work. Changes are saved permanently.</p>
+          <div class="portfolio-manager" id="portfolio-manager">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -194,10 +280,10 @@
         </form>
         <button class="btn btn-secondary" id="download-selected" type="button">Download selected</button>
       </div>
-      <p class="status" id="gallery-status">Demo access code: SOURCES2026 (Try it to see the gallery)</p>
+      <p class="status" id="gallery-status">Demo access code: LUMIERA2026 (Try it to see the gallery)</p>
       <div class="gallery-grid" id="gallery-grid">
         <article class="gallery-card">
-          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Bride and groom portrait">
+          <img data-portfolio="demo-1" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Bride and groom portrait">
           <div class="gallery-card-body">
             <div class="meta"><strong>Wedding preview</strong><span>High-res</span></div>
             <label><input type="checkbox" checked> Select for download</label>
@@ -205,7 +291,7 @@
           </div>
         </article>
         <article class="gallery-card">
-          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Naming ceremony portrait">
+          <img data-portfolio="demo-2" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Naming ceremony portrait">
           <div class="gallery-card-body">
             <div class="meta"><strong>Naming ceremony</strong><span>High-res</span></div>
             <label><input type="checkbox" checked> Select for download</label>
@@ -213,7 +299,7 @@
           </div>
         </article>
         <article class="gallery-card">
-          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Birthday celebration">
+          <img data-portfolio="demo-3" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=900&q=80" alt="Birthday celebration">
           <div class="gallery-card-body">
             <div class="meta"><strong>Birthday moment</strong><span>High-res</span></div>
             <label><input type="checkbox" checked> Select for download</label>
@@ -234,7 +320,7 @@
         <div class="contact-card">
           <h3>Book your moment</h3>
           <p>Ready to capture your special day? Reach out to us with your event details and we'll get back to you within 24 hours. Let's create beautiful memories together.</p>
-          <a class="btn btn-primary" href="mailto:baafielijah3@gmail.com?subject=Booking%20Inquiry%20for%20Sources%20Studios">Email us now</a>
+          <a class="btn btn-primary" href="mailto:baafielijah3@gmail.com?subject=Booking%20Inquiry%20for%20Lumiera%20Studios">Email us now</a>
         </div>
       </div>
     </section>
@@ -242,7 +328,7 @@
 
   <footer>
     <div class="container">
-      <strong>Sources Studios</strong> Elegant photography for weddings, naming ceremonies, birthdays, and photoshoots
+      <strong>Lumiera Studios</strong> Elegant photography for weddings, naming ceremonies, birthdays, and photoshoots
     </div>
   </footer>
 

@@ -1,5 +1,5 @@
 /**
- * Sources Studios — Photography Website
+ * Lumiera Studios â€” Photography Website
  * Theme: Orange & Black | Elegant | Fully Responsive
  */
 
@@ -382,7 +382,7 @@ textarea{min-height:120px;resize:vertical;}
 .gallery-card .btn{font-size:0.82rem;padding:8px 16px;}
 
 /* ============================================================
-   CONTACT — DARK SECTION
+   CONTACT ï¿½ DARK SECTION
    ============================================================ */
 #contact{background:var(--black);color:#fff;padding:var(--s8) 0;}
 
@@ -430,7 +430,7 @@ footer strong{color:var(--orange);font-weight:700;}
 button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;}
 
 /* ============================================================
-   RESPONSIVE — TABLET (= 900px)
+   RESPONSIVE ï¿½ TABLET (= 900px)
    ============================================================ */
 @media(max-width:900px){
   :root{--s9:72px;--s8:52px;}
@@ -444,7 +444,7 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;}
 }
 
 /* ============================================================
-   RESPONSIVE — MOBILE (= 600px)
+   RESPONSIVE ï¿½ MOBILE (= 600px)
    ============================================================ */
 @media(max-width:600px){
   :root{--s8:40px;--s7:32px;--s6:24px;}
@@ -472,6 +472,110 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;}
   .gallery-card img{height:190px;}
   footer{padding:var(--s4) 0;font-size:0.85rem;}
 }
+
+/* ============================================================
+   ADMIN UPLOAD SECTION
+   ============================================================ */
+.upload-login-card{max-width:440px;}
+.upload-login-card form{display:grid;gap:var(--s4);}
+
+.upload-zone{
+  border:2px dashed var(--border);
+  border-radius:var(--r-lg);
+  padding:var(--s7) var(--s5);
+  text-align:center;
+  cursor:pointer;
+  background:var(--surface);
+  transition:border-color var(--base) var(--ease),background var(--base) var(--ease);
+  margin:var(--s4) 0;
+}
+.upload-zone:hover,.upload-zone.drag-over{
+  border-color:var(--orange);
+  background:var(--orange-subtle);
+}
+.upload-zone-inner{
+  display:flex;flex-direction:column;align-items:center;gap:var(--s3);
+  pointer-events:none;
+}
+.upload-zone-inner .upload-file-label{pointer-events:all;}
+.upload-icon{font-size:2.8rem;line-height:1;}
+.upload-zone p{color:var(--muted);margin:0;font-size:0.95rem;}
+.upload-sub{color:var(--faint) !important;font-size:0.85rem !important;}
+
+.upload-preview-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:var(--s3);
+  margin-top:var(--s4);
+}
+.upload-preview-item{
+  position:relative;
+  border-radius:var(--r-sm);
+  overflow:hidden;
+  aspect-ratio:1;
+  background:var(--surface2);
+}
+.upload-preview-item img{width:100%;height:100%;object-fit:cover;}
+.upload-preview-item .remove-btn{
+  position:absolute;top:4px;right:4px;
+  background:rgba(0,0,0,0.65);color:#fff;
+  border:none;border-radius:50%;
+  width:22px;height:22px;
+  font-size:0.7rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--fast) var(--ease);
+}
+.upload-preview-item .remove-btn:hover{background:var(--error);}
+
+.upload-actions{display:flex;gap:var(--s3);margin-top:var(--s5);}
+
+.saved-gallery-item{
+  background:var(--surface2);
+  border-radius:var(--r-sm);
+  padding:var(--s4);
+  margin-bottom:var(--s3);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:var(--s3);
+}
+.saved-gallery-info strong{display:block;color:var(--ink);font-size:0.95rem;font-weight:700;}
+.saved-gallery-info span{color:var(--muted);font-size:0.83rem;}
+.delete-gallery-btn{
+  background:none;border:1.5px solid var(--error);color:var(--error);
+  border-radius:var(--r-sm);padding:4px 12px;
+  font-size:0.82rem;font-weight:700;cursor:pointer;
+  transition:all var(--base) var(--ease);white-space:nowrap;
+}
+.delete-gallery-btn:hover{background:var(--error);color:#fff;}
+
+.client-photo-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:transform var(--slow) var(--ease),box-shadow var(--slow) var(--ease);
+}
+.client-photo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+.client-photo-card img{height:200px;object-fit:cover;width:100%;}
+.client-photo-card-body{padding:var(--s4);display:grid;gap:var(--s3);}
+
+@media(max-width:600px){
+  .upload-preview-grid{grid-template-columns:repeat(3,1fr);}
+  .upload-actions{flex-direction:column;}
+  .upload-actions .btn{width:100%;}
+}
+
+/* Portfolio manager */
+.portfolio-manager{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s4);margin-top:var(--s4);}
+.portfolio-slot{background:var(--surface2);border:2px dashed var(--border);border-radius:var(--r-md);overflow:hidden;transition:border-color var(--base) var(--ease);}
+.portfolio-slot:hover{border-color:var(--orange);}
+.portfolio-slot-img{height:130px;width:100%;object-fit:cover;display:block;background:var(--surface);}
+.portfolio-slot-body{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);}
+.portfolio-slot-body span{font-size:0.82rem;font-weight:700;color:var(--ink);}
+.portfolio-slot-body .btn{font-size:0.78rem;padding:6px 12px;}
+@media(max-width:600px){.portfolio-manager{grid-template-columns:repeat(2,1fr);}}
 
 /* ============================================================
    REDUCED MOTION
