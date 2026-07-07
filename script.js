@@ -116,8 +116,9 @@ function handleBookingSubmit(event) {
   .then(response => response.json())
   .then(data => {
     if (data.success) {
-      bookingStatus.innerHTML = '<span style="color: #2a9d8f;">âœ“ Booking request sent successfully! Check your email for confirmation.</span>';
+      bookingStatus.innerHTML = '<span style="color: #2a9d8f;">✓ Request sent! Check your email for confirmation.</span>';
       bookingForm.reset();
+      showCalendarButtons(bookingData);
     } else {
       throw new Error(data.message || 'Unknown error');
     }
@@ -518,6 +519,130 @@ function isValidEmail(email) {
 }
 
 // ============================================================================
+// PORTFOLIO SHOWCASE FILTER
+// ============================================================================
+
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var filter = btn.getAttribute('data-filter');
+    document.querySelectorAll('.showcase-item').forEach(function(item) {
+      if (filter === 'all' || item.getAttribute('data-category') === filter) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// ============================================================================
+// CALENDAR INTEGRATION — Google Calendar link + Apple Calendar ICS
+// ============================================================================
+
+function generateGoogleCalendarLink(data) {
+  var title    = encodeURIComponent((data.eventType || 'Photography Session') + ' — Lumiera Studios');
+  var details  = encodeURIComponent('Booking request from ' + data.name + '. We will confirm details within 24 hours.');
+  var location = encodeURIComponent(data.location || 'TBD');
+  var dates    = '';
+  if (data.date && data.date !== 'TBD') {
+    var d = new Date(data.date);
+    var pad = function(n) { return String(n).padStart(2, '0'); };
+    var startStr = d.getFullYear() + '' + pad(d.getMonth() + 1) + '' + pad(d.getDate());
+    var endD = new Date(d);
+    endD.setDate(endD.getDate() + 1);
+    var endStr = endD.getFullYear() + '' + pad(endD.getMonth() + 1) + '' + pad(endD.getDate());
+    dates = startStr + '/' + endStr;
+  }
+  return 'https://www.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + title +
+    (dates ? '&dates=' + dates : '') +
+    '&details=' + details +
+    '&location=' + location;
+}
+
+function downloadICS(data) {
+  var uid   = 'booking-' + Date.now() + '@lumiera-studios';
+  var now   = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Lumiera Studios//Booking//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH'
+  ];
+
+  if (data.date && data.date !== 'TBD') {
+    var d   = new Date(data.date);
+    var pad = function(n) { return String(n).padStart(2, '0'); };
+    var startStr = d.getFullYear() + '' + pad(d.getMonth() + 1) + '' + pad(d.getDate());
+    var endD = new Date(d);
+    endD.setDate(endD.getDate() + 1);
+    var endStr = endD.getFullYear() + '' + pad(endD.getMonth() + 1) + '' + pad(endD.getDate());
+    lines = lines.concat([
+      'BEGIN:VEVENT',
+      'UID:' + uid,
+      'DTSTAMP:' + now,
+      'DTSTART;VALUE=DATE:' + startStr,
+      'DTEND;VALUE=DATE:' + endStr,
+      'SUMMARY:' + (data.eventType || 'Photography Session') + ' — Lumiera Studios',
+      'DESCRIPTION:Booking request from ' + data.name + '. We will confirm details within 24 hours.',
+      'LOCATION:' + (data.location || 'TBD'),
+      'STATUS:TENTATIVE',
+      'END:VEVENT'
+    ]);
+  } else {
+    lines = lines.concat([
+      'BEGIN:VEVENT',
+      'UID:' + uid,
+      'DTSTAMP:' + now,
+      'SUMMARY:' + (data.eventType || 'Photography Session') + ' — Lumiera Studios (Date TBC)',
+      'DESCRIPTION:Booking request from ' + data.name + '. We will confirm date and details within 24 hours.',
+      'LOCATION:' + (data.location || 'TBD'),
+      'STATUS:TENTATIVE',
+      'END:VEVENT'
+    ]);
+  }
+  lines.push('END:VCALENDAR');
+
+  var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement('a');
+  a.href   = url;
+  a.download = 'lumiera-studios-booking.ics';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 100);
+}
+
+function showCalendarButtons(data) {
+  // Remove any previously shown calendar actions
+  var existing = document.getElementById('calendar-actions-container');
+  if (existing) existing.remove();
+
+  var gcalLink = generateGoogleCalendarLink(data);
+  var container = document.createElement('div');
+  container.id = 'calendar-actions-container';
+  container.innerHTML =
+    '<p style="font-size:0.9rem;color:var(--muted);margin-bottom:var(--s3)">Add this date to your calendar:</p>' +
+    '<div class="calendar-actions">' +
+      '<a class="btn btn-gcal" href="' + gcalLink + '" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>' +
+      '<button class="btn btn-ical" id="download-ics-btn" type="button">Download for Apple Calendar (.ics)</button>' +
+    '</div>';
+
+  // Insert below the booking status message
+  if (bookingStatus && bookingStatus.parentNode) {
+    bookingStatus.parentNode.insertBefore(container, bookingStatus.nextSibling);
+  }
+
+  document.getElementById('download-ics-btn').addEventListener('click', function() {
+    downloadICS(data);
+  });
+}
+
+// ============================================================================
 // INITIALIZATION
 // ============================================================================
 
@@ -799,7 +924,16 @@ var PORTFOLIO_SLOTS = [
   { key: 'photoshoots', label: 'Photoshoots cover' },
   { key: 'demo-1',      label: 'Demo Gallery 1' },
   { key: 'demo-2',      label: 'Demo Gallery 2' },
-  { key: 'demo-3',      label: 'Demo Gallery 3' }
+  { key: 'demo-3',      label: 'Demo Gallery 3' },
+  // Showcase ("Our Work") slots
+  { key: 'port-wed-1',   label: 'Showcase — Wedding 1' },
+  { key: 'port-wed-2',   label: 'Showcase — Wedding 2' },
+  { key: 'port-nam-1',   label: 'Showcase — Naming 1' },
+  { key: 'port-nam-2',   label: 'Showcase — Naming 2' },
+  { key: 'port-bday-1',  label: 'Showcase — Birthday 1' },
+  { key: 'port-bday-2',  label: 'Showcase — Birthday 2' },
+  { key: 'port-shoot-1', label: 'Showcase — Photoshoot 1' },
+  { key: 'port-shoot-2', label: 'Showcase — Photoshoot 2' }
 ];
 
 function renderPortfolioManager() {

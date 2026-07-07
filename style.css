@@ -80,7 +80,7 @@ body{
   overflow-x:hidden;
 }
 
-img{display:block;width:100%;height:100%;object-fit:cover;}
+img{display:block;width:100%;height:auto;}
 a{color:inherit;text-decoration:none;}
 button,input,select,textarea{font:inherit;color:inherit;}
 ul,ol{padding-left:18px;}
@@ -290,7 +290,14 @@ nav a:hover::after{width:100%;}
 .card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
 .card:hover::after{transform:scaleX(1);}
 
-.card img{height:240px;object-fit:cover;transition:transform var(--slow) var(--ease);}
+.card img{
+  width:100%;
+  height:auto;
+  max-height:340px;
+  object-fit:contain;
+  background:#111;
+  transition:transform var(--slow) var(--ease);
+}
 .card:hover img{transform:scale(1.04);}
 
 .card-body{padding:var(--s5);}
@@ -371,7 +378,14 @@ textarea{min-height:120px;resize:vertical;}
   transition:transform var(--slow) var(--ease),box-shadow var(--slow) var(--ease);
 }
 .gallery-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);}
-.gallery-card img{height:220px;object-fit:cover;transition:transform var(--slow) var(--ease);}
+.gallery-card img{
+  width:100%;
+  height:auto;
+  max-height:320px;
+  object-fit:contain;
+  background:#111;
+  transition:transform var(--slow) var(--ease);
+}
 .gallery-card:hover img{transform:scale(1.06);}
 
 .gallery-card-body{padding:var(--s4);display:grid;gap:var(--s3);}
@@ -468,8 +482,8 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;}
   .gallery-access form input,.gallery-access .btn{width:100%;}
   .form-row{grid-template-columns:1fr;}
   .booking-card,.contact-card{padding:var(--s5);}
-  .card img{height:200px;}
-  .gallery-card img{height:190px;}
+  .card img{max-height:260px;}
+  .gallery-card img{max-height:240px;}
   footer{padding:var(--s4) 0;font-size:0.85rem;}
 }
 
@@ -515,7 +529,7 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;}
   aspect-ratio:1;
   background:var(--surface2);
 }
-.upload-preview-item img{width:100%;height:100%;object-fit:cover;}
+.upload-preview-item img{width:100%;height:100%;object-fit:contain;background:#111;}
 .upload-preview-item .remove-btn{
   position:absolute;top:4px;right:4px;
   background:rgba(0,0,0,0.65);color:#fff;
@@ -558,7 +572,7 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;}
   transition:transform var(--slow) var(--ease),box-shadow var(--slow) var(--ease);
 }
 .client-photo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
-.client-photo-card img{height:200px;object-fit:cover;width:100%;}
+.client-photo-card img{width:100%;height:auto;max-height:320px;object-fit:contain;background:#111;}
 .client-photo-card-body{padding:var(--s4);display:grid;gap:var(--s3);}
 
 @media(max-width:600px){
@@ -567,11 +581,106 @@ button:focus-visible{outline:2px solid var(--orange);outline-offset:-3px;}
   .upload-actions .btn{width:100%;}
 }
 
+/* ============================================================
+   PORTFOLIO SHOWCASE
+   ============================================================ */
+.portfolio-filters{
+  display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s6);
+}
+
+.filter-btn{
+  padding:9px 22px;border-radius:var(--r-full);
+  border:1.5px solid var(--border);background:var(--surface);
+  color:var(--muted);font-weight:600;font-size:0.88rem;
+  cursor:pointer;transition:all var(--base) var(--ease);white-space:nowrap;
+}
+.filter-btn:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-subtle);}
+.filter-btn.active{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:var(--shadow-orange);}
+
+.portfolio-showcase{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);
+}
+
+.showcase-item{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  aspect-ratio:4/3;background:var(--surface2);
+  transition:transform var(--slow) var(--ease),box-shadow var(--slow) var(--ease);
+  cursor:pointer;
+}
+.showcase-item:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);}
+.showcase-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform var(--slow) var(--ease);
+}
+.showcase-item:hover img{transform:scale(1.07);}
+.showcase-item.hidden{display:none;}
+
+@media(max-width:900px){.portfolio-showcase{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){
+  .portfolio-showcase{grid-template-columns:1fr;}
+  .portfolio-filters{gap:var(--s2);}
+  .filter-btn{font-size:0.82rem;padding:7px 16px;}
+}
+
+/* ============================================================
+   AVAILABILITY / CALENDLY SECTION
+   ============================================================ */
+.cal-badge-row{
+  display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5);
+}
+.cal-badge{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  padding:7px 18px;border-radius:var(--r-full);
+  background:var(--orange-subtle);color:var(--orange);
+  font-size:0.85rem;font-weight:700;letter-spacing:0.04em;
+  border:1px solid rgba(255,106,0,0.2);
+}
+
+.calendly-wrap{
+  border-radius:var(--r-xl);overflow:hidden;
+  border:1px solid var(--border);box-shadow:var(--shadow-md);
+  background:var(--surface);margin-bottom:var(--s4);
+}
+
+.calendly-setup-note{
+  font-size:0.88rem;color:var(--muted);
+  padding:var(--s4);background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-md);
+  margin-bottom:var(--s3);
+}
+.calendly-setup-note code{
+  background:var(--surface2);padding:2px 7px;border-radius:4px;
+  font-size:0.85em;color:var(--orange);
+}
+.calendly-setup-note a{color:var(--orange);font-weight:600;text-decoration:underline;}
+
+.calendly-note{
+  text-align:center;color:var(--muted);font-size:0.95rem;
+}
+.calendly-note a{color:var(--orange);font-weight:600;text-decoration:underline;}
+
+/* Calendar add-to-calendar buttons (shown after form booking) */
+.calendar-actions{
+  display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);
+}
+.btn-gcal{background:#4285f4;color:#fff;border-color:#4285f4;}
+.btn-gcal:hover{background:#2b6fdb;border-color:#2b6fdb;transform:translateY(-2px);box-shadow:0 8px 24px rgba(66,133,244,0.32);}
+.btn-ical{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
+.btn-ical:hover{background:var(--black);border-color:var(--black);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.28);}
+
+@media(max-width:600px){
+  .calendar-actions{flex-direction:column;}
+  .calendar-actions .btn{width:100%;}
+  .calendly-wrap .calendly-inline-widget{height:1000px !important;}
+}
+
+/* ============================================================ */
+
 /* Portfolio manager */
 .portfolio-manager{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s4);margin-top:var(--s4);}
 .portfolio-slot{background:var(--surface2);border:2px dashed var(--border);border-radius:var(--r-md);overflow:hidden;transition:border-color var(--base) var(--ease);}
 .portfolio-slot:hover{border-color:var(--orange);}
-.portfolio-slot-img{height:130px;width:100%;object-fit:cover;display:block;background:var(--surface);}
+.portfolio-slot-img{height:130px;width:100%;object-fit:contain;display:block;background:#111;}
 .portfolio-slot-body{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);}
 .portfolio-slot-body span{font-size:0.82rem;font-weight:700;color:var(--ink);}
 .portfolio-slot-body .btn{font-size:0.78rem;padding:6px 12px;}
